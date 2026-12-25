@@ -1,0 +1,50 @@
+id: ubuntu-26.04
+displayName: Ubuntu 26.04 LTS
+family: ubuntu
+default: false
+imageURL: https://cloud-images.ubuntu.com/releases/resolute/release/ubuntu-26.04-server-cloudimg-amd64.img
+checksumURL: https://cloud-images.ubuntu.com/releases/resolute/release/SHA256SUMS
+checksumFileName: ubuntu-26.04-server-cloudimg-amd64.img
+imageFileName: ubuntu-26.04-server-cloudimg-amd64.img
+compressed: false
+partitionTable: gpt
+forbidVirtResize: true
+forbidPad10GiB: false
+nativeSizeMinGiB: 1
+nativeSizeMaxGiB: 20
+expectedPartitions: [1]
+rootPartition: 1
+bootPartition: 0
+efiPartition: 0
+biosBootPartition: 0
+rootLabel: cloudimg-rootfs
+bootLabel: BOOT
+efiLabel: UEFI
+growGiB: 2
+fsType: ext4
+reclaim: zerofree
+minDisk: 10
+minRam: 1024
+selinuxRelabel: false
+dracutHostonlyFix: false
+bindGuestCmdline: false
+installHostname: false
+lockRootPassword: false
+kernelMarker: "Linux version"
+glanceNameHint: ubuntu-server(26.04_<kernel>)
+descriptionHint: Ubuntu Server 26.04 - <kernel>
+requiredBinaries:
+  - qemu-img
+  - qemu-nbd
+  - guestfish
+  - virt-filesystems
+  - qemu-system-x86_64
+  - zerofree
+  - sha256sum
+  - sgdisk
+  - growpart
+  - resize2fs
+  - e2fsck
+  - blkid
+notes:
+  - 转换后 qemu-img resize +2G，再 growpart p1 与 resize2fs，为 dist-upgrade 预留空间。
