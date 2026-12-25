@@ -1,0 +1,48 @@
+id: rocky-10.3
+displayName: Rocky Linux 10.3
+family: rocky
+default: false
+imageURL: https://download.rockylinux.org/pub/rocky/10/images/x86_64/Rocky-10-GenericCloud-Base-10.3-20261112.0.x86_64.qcow2
+checksumURL: https://download.rockylinux.org/pub/rocky/10/images/x86_64/CHECKSUM
+checksumFileName: Rocky-10-GenericCloud-Base-10.3-20261112.0.x86_64.qcow2
+imageFileName: Rocky-10-GenericCloud-Base-10.3-20261112.0.x86_64.qcow2
+compressed: false
+partitionTable: gpt
+forbidVirtResize: true
+forbidPad10GiB: false
+nativeSizeMinGiB: 8
+nativeSizeMaxGiB: 12
+expectedPartitions: [1, 2, 3, 4]
+rootPartition: 4
+bootPartition: 3
+efiPartition: 2
+biosBootPartition: 1
+rootLabel: ""
+bootLabel: ""
+efiLabel: ""
+growGiB: 0
+fsType: xfs
+reclaim: fstrim
+minDisk: 10
+minRam: 1024
+selinuxRelabel: true
+dracutHostonlyFix: false
+bindGuestCmdline: false
+installHostname: false
+lockRootPassword: true
+kernelMarker: "Linux version"
+glanceNameHint: rocky-server(10.3_<kernel>)
+descriptionHint: Rocky Linux 10.3 - <kernel>
+requiredBinaries:
+  - qemu-img
+  - qemu-nbd
+  - guestfish
+  - virt-filesystems
+  - qemu-system-x86_64
+  - fstrim
+  - sha256sum
+  - sgdisk
+  - blkid
+notes:
+  - GPT 4 分区，root 为 xfs，virtual size 约 10 GiB。
+  - Ubuntu 主机 chroot 后必须 guestfish selinux-relabel，且不得保留 /.autorelabel。

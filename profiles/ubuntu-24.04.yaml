@@ -1,0 +1,49 @@
+id: ubuntu-24.04
+displayName: Ubuntu 24.04 LTS
+family: ubuntu
+default: true
+imageURL: https://cloud-images.ubuntu.com/releases/noble/release/ubuntu-24.04-server-cloudimg-amd64.img
+checksumURL: https://cloud-images.ubuntu.com/releases/noble/release/SHA256SUMS
+checksumFileName: ubuntu-24.04-server-cloudimg-amd64.img
+imageFileName: ubuntu-24.04-server-cloudimg-amd64.img
+compressed: false
+partitionTable: gpt
+forbidVirtResize: true
+forbidPad10GiB: true
+nativeSizeMinGiB: 1
+nativeSizeMaxGiB: 10
+expectedPartitions: [1, 14, 15, 16]
+rootPartition: 1
+bootPartition: 16
+efiPartition: 15
+biosBootPartition: 14
+rootLabel: cloudimg-rootfs
+bootLabel: BOOT
+efiLabel: UEFI
+growGiB: 0
+fsType: ext4
+reclaim: zerofree
+minDisk: 10
+minRam: 1024
+selinuxRelabel: false
+dracutHostonlyFix: false
+bindGuestCmdline: false
+installHostname: false
+lockRootPassword: false
+kernelMarker: "Linux version"
+glanceNameHint: ubuntu-server(24.04_<kernel>)
+descriptionHint: Ubuntu Server 24.04 - <kernel>
+requiredBinaries:
+  - qemu-img
+  - qemu-nbd
+  - guestfish
+  - virt-filesystems
+  - qemu-system-x86_64
+  - zerofree
+  - sha256sum
+  - sgdisk
+  - blkid
+  - fdisk
+notes:
+  - 严禁 virt-resize 与 10 GiB padding。
+  - 必须保持官方 GPT 分区编号 p14 BIOS boot、p15 EFI、p16 /boot、p1 root。

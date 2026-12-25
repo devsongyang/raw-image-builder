@@ -1,0 +1,64 @@
+id: openeuler-24.03-lts-sp4
+displayName: openEuler 24.03 LTS SP4
+family: openeuler
+default: false
+imageURL: https://repo.openeuler.org/openEuler-24.03-LTS-SP4/virtual_machine_img/x86_64/openEuler-24.03-LTS-SP4-x86_64.qcow2.xz
+checksumURL: https://repo.openeuler.org/openEuler-24.03-LTS-SP4/virtual_machine_img/x86_64/openEuler-24.03-LTS-SP4-x86_64.qcow2.xz.sha256sum
+checksumFileName: openEuler-24.03-LTS-SP4-x86_64.qcow2.xz
+imageFileName: openEuler-24.03-LTS-SP4-x86_64.qcow2.xz
+compressed: true
+partitionTable: mbr
+forbidVirtResize: false
+forbidPad10GiB: false
+nativeSizeMinGiB: 38
+nativeSizeMaxGiB: 42
+expectedPartitions: [1, 2]
+rootPartition: 2
+bootPartition: 1
+efiPartition: 0
+biosBootPartition: 0
+rootLabel: ""
+bootLabel: ""
+efiLabel: ""
+growGiB: 0
+fsType: ext4
+reclaim: fstrim
+minDisk: 40
+minRam: 1024
+selinuxRelabel: false
+dracutHostonlyFix: true
+bindGuestCmdline: true
+installHostname: true
+lockRootPassword: true
+kernelMarker: "Linux version"
+glanceNameHint: openeuler-server(24.03-LTS-SP4_<kernel>)
+descriptionHint: openEuler 24.03 LTS SP4 - <kernel>
+requiredBinaries:
+  - qemu-img
+  - qemu-nbd
+  - guestfish
+  - virt-filesystems
+  - qemu-system-x86_64
+  - fstrim
+  - sha256sum
+  - xz
+  - fdisk
+  - blkid
+  - parted
+  - virt-resize
+  - resize2fs
+  - e2fsck
+notes:
+  - MBR 布局，标准版 40 GiB；可选 8 GiB 缩小版（先复制再 shrink，不得原地缩小 40 GiB raw）。
+  - chroot 时必须 bind-mount 消毒后的 guest /proc/cmdline，防止主机启动参数写入 guest GRUB。
+  - 必须写入 hostonly=no 的 dracut 配置并执行 dracut -f --no-hostonly。
+  - 必须安装 hostname，并用 usermod -p '!' 清除官方默认 root 密码 hash。
+variants:
+  - id: 40g
+    displayName: 40 GiB 标准版
+    minDisk: 40
+    shrink: false
+  - id: 8g
+    displayName: 8 GiB 缩小版
+    minDisk: 10
+    shrink: true

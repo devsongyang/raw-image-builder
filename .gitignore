@@ -1,0 +1,31 @@
+# Build artifacts
+/dist/
+/web/node_modules/
+/web/dist/
+/internal/webui/dist/*
+!/internal/webui/dist/index.html
+
+# Runtime data
+/data/
+/runs/
+*.raw
+*.qcow2
+*.img
+*.ppm
+*.iso
+
+# Local secrets and certificates
+*.crt
+*.pem
+*.key
+*.p12
+.env
+.env.*
+secrets/
+
+# Go
+/vendor/
+
+# OS / editor
+.DS_Store
+*.swp

@@ -1,0 +1,18 @@
+[Unit]
+Description=Example Cloud OpenStack image builder wizard
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/image-build
+ExecStart=/usr/local/bin/openstack-image-builder --listen 127.0.0.1:8080 --workdir /root/image-build
+Restart=on-failure
+RestartSec=3
+KillMode=mixed
+TimeoutStopSec=30
+NoNewPrivileges=false
+
+[Install]
+WantedBy=multi-user.target
